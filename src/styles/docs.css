@@ -925,6 +925,52 @@ a.docs-nav__heading[aria-current="page"] {
 }
 
 /* Previous / next page footer */
+.docs-error-filter {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+  margin-block: 1rem;
+}
+
+.docs-error-filter__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.docs-error-filter input,
+.docs-error-filter button,
+.docs-error-copy {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.docs-error-filter input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.docs-error-copy {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+}
+
+.docs-error-filter :is(input, button):focus-visible,
+.docs-error-copy:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.docs-error-filter [hidden],
+#troubleshooting-table tr[hidden] {
+  display: none;
+}
+
 .docs-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;

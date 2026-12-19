@@ -13,8 +13,16 @@ import { TROUBLESHOOTING_ROWS } from '../../data/docs';
       <!-- 13. Troubleshooting -->
       <section class="docs-section" id="troubleshooting" aria-labelledby="h-troubleshooting">
         <h2 class="docs-section__title" id="h-troubleshooting">Error codes & troubleshooting</h2>
+        <div class="docs-error-filter">
+          <label for="error-filter">Filter errors</label>
+          <div class="docs-error-filter__controls">
+            <input id="error-filter" type="text" aria-controls="troubleshooting-table" />
+            <button id="clear-error-filter" type="button" hidden>Clear</button>
+          </div>
+          <p id="error-filter-count" role="status" aria-live="polite"></p>
+        </div>
         <div class="docs-table-wrap">
-          <table class="docs-table">
+          <table class="docs-table" id="troubleshooting-table">
             <thead>
               <tr>
                 <th scope="col">Code / Symptom</th>
@@ -24,16 +32,65 @@ import { TROUBLESHOOTING_ROWS } from '../../data/docs';
             </thead>
             <tbody>
               {TROUBLESHOOTING_ROWS.map((row) => (
-                <tr id={row.id}>
+                <tr id={row.id} data-error-text={[row.code, row.cause, row.fix].join(' ')}>
                   <td data-label="Code / Symptom">
                     <a class="docs-code-anchor" href={`#${row.id}`}><code>{row.code}</code></a>
+                    <button
+                      class="docs-error-copy"
+                      type="button"
+                      data-copy=""
+                      data-copy-label={'a link to ' + row.code}
+                      aria-label={'Copy link to ' + row.code}
+                    >
+                      <span data-copy-state>Copy link</span>
+                    </button>
                   </td>
                   <td data-label="Cause">{row.cause}</td>
                   <td data-label="Fix">{row.fix}</td>
                 </tr>
               ))}
+              <tr id="error-filter-empty" hidden><td colspan="3">No errors match your search.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 </DocsLayout>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>('#error-filter');
+  const clear = document.querySelector<HTMLButtonElement>('#clear-error-filter');
+  const count = document.querySelector<HTMLElement>('#error-filter-count');
+  const empty = document.querySelector<HTMLTableRowElement>('#error-filter-empty');
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-error-text]'));
+
+  rows.forEach((row) => {
+    const copy = row.querySelector<HTMLButtonElement>('[data-copy]');
+    if (copy) {
+      const url = new URL(window.location.pathname, window.location.origin);
+      url.hash = row.id;
+      copy.dataset.copy = url.href;
+    }
+  });
+
+  if (filter && clear && count && empty) {
+    const update = () => {
+      const query = filter.value.trim().toLowerCase();
+      let matches = 0;
+      rows.forEach((row) => {
+        row.hidden = !(row.dataset.errorText ?? '').toLowerCase().includes(query);
+        if (!row.hidden) matches += 1;
+      });
+      count.textContent = `Showing ${matches} of ${rows.length} items`;
+      empty.hidden = matches > 0;
+      clear.hidden = filter.value.length === 0;
+    };
+
+    filter.addEventListener('input', update);
+    clear.addEventListener('click', () => {
+      filter.value = '';
+      update();
+      filter.focus();
+    });
+    update();
+  }
+</script>
