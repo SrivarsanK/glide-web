@@ -36,6 +36,7 @@ import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE, STARTE
                     type="button"
                     role="tab"
                     id={`tab-pm-${pm.id}`}
+                    data-tab-value={pm.id}
                     aria-selected={idx === 0 ? 'true' : 'false'}
                     aria-controls={`panel-pm-${pm.id}`}
                     tabindex={idx === 0 ? '0' : '-1'}
@@ -147,6 +148,7 @@ import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE, STARTE
                 type="button"
                 role="tab"
                 id={`tab-doc-fw-${fw.id}`}
+                data-tab-value={fw.id}
                 aria-selected={index === 0 ? 'true' : 'false'}
                 aria-controls={`panel-doc-fw-${fw.id}`}
                 tabindex={index === 0 ? '0' : '-1'}

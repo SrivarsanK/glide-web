@@ -1376,7 +1376,10 @@ function initInteractions(lenis: Lenis | null = null) {
   // Accessible tab switchers (frameworks + architecture pipeline)
   document.querySelectorAll<HTMLElement>('[data-switch]').forEach((group) => {
     const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const activate = (nextTab: HTMLButtonElement) => {
+    const isPackageManager = group.dataset.switch === 'docs-pm';
+    const isFramework = group.dataset.switch === 'docs-frameworks';
+    const packageManagerKey = 'glide-web:pm';
+    const activate = (nextTab: HTMLButtonElement, userInitiated = true) => {
       tabs.forEach((tab) => {
         const selected = tab === nextTab;
         tab.setAttribute('aria-selected', selected ? 'true' : 'false');
@@ -1385,7 +1388,7 @@ function initInteractions(lenis: Lenis | null = null) {
         const panel = panelId ? document.getElementById(panelId) : null;
         if (panel) {
           panel.hidden = !selected;
-          if (selected && !prefersReduced()) {
+          if (selected && userInitiated && !prefersReduced()) {
             gsap.fromTo(
               panel,
               { y: 6, opacity: 0.25 },
@@ -1394,7 +1397,34 @@ function initInteractions(lenis: Lenis | null = null) {
           }
         }
       });
+      const value = nextTab.dataset.tabValue;
+      if (!userInitiated || !value) return;
+
+      if (isPackageManager) {
+        try {
+          window.localStorage.setItem(packageManagerKey, value);
+        } catch {
+          // The tabs still work when storage is unavailable.
+        }
+      } else if (isFramework) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('fw', value);
+        window.history.replaceState(window.history.state, '', url);
+      }
     };
+
+    let initialValue: string | null = null;
+    if (isPackageManager) {
+      try {
+        initialValue = window.localStorage.getItem(packageManagerKey);
+      } catch {
+        // Keep the default when storage is unavailable.
+      }
+    } else if (isFramework) {
+      initialValue = new URLSearchParams(window.location.search).get('fw');
+    }
+    const initialTab = tabs.find((tab) => tab.dataset.tabValue === initialValue);
+    if (initialTab) activate(initialTab, false);
 
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activate(tab));
