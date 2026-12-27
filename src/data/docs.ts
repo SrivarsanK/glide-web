@@ -77,7 +77,7 @@ export interface StarterGuideLink {
   label: string;
   href: string;
   summary: string;
-  tile: 'react' | 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'tailwind' | 'mcp';
+  tile: 'react' | 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'tailwind' | 'mcp' | 'spark' | 'shield';
 }
 
 export const STARTER_GUIDES: StarterGuideLink[] = [
@@ -136,6 +136,20 @@ export const STARTER_GUIDES: StarterGuideLink[] = [
     href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/mcp-workflows.md',
     summary: 'Connect Claude Code, Cursor, Codex CLI, and Windsurf over stdio MCP and verify shared canvas undo.',
     tile: 'mcp',
+  },
+  {
+    id: 'animations',
+    label: 'CSS animations & Live Preview guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/animations.md',
+    summary: 'See the seven presets and three triggers, add a first animation in five steps, and fix one that is not moving.',
+    tile: 'spark',
+  },
+  {
+    id: 'remote-access',
+    label: 'Remote access, Docker, WSL2 & LAN guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/remote-access.md',
+    summary: 'Set remoteAccess hosts and origins for containers, WSL2, LAN devices, and local HTTPS, and fix 403 errors.',
+    tile: 'shield',
   },
 ];
 

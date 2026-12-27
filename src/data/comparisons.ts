@@ -73,7 +73,7 @@ export interface ComparisonPageData {
   relatedLinks: { href: string; label: string; note: string }[];
 }
 
-export const UPDATED_DATE = '2026-12-18';
+export const UPDATED_DATE = '2026-12-27';
 
 export const HUB_ANSWER_FIRST =
   'Glide is a free, Apache-2.0 local visual editor that runs inside your Vite 6–8 dev server at /__glide/ or attaches to Next.js without a plugin. It writes splice-only AST diffs with SHA-256 STALE_DIGEST guards straight into React, Vue, Svelte, Astro, or HTML and exposes 18 local MCP tools for coding agents.';
@@ -218,9 +218,9 @@ export const HUB_PROOFS: ProofCallout[] = [
   {
     code: 'VERIFIED CI',
     label: 'Apache-2.0 & local-only',
-    metric: '1,295 tests · 0 prod bytes',
+    metric: '1,715 tests · 0 prod bytes',
     detail:
-      'Main passes 95 suites (1,295 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
+      'Main passes 108 suites (1,715 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
     tone: 'neutral',
   },
 ];
@@ -813,7 +813,7 @@ export const FOR_CLAUDE_CODE_MCP: ComparisonPageData = {
   h1: 'Visual canvas + 18-tool MCP bridge for coding agents.',
   updated: UPDATED_DATE,
   methodology:
-    'Every tool name, CLI flag, security boundary, and architecture guarantee below is verified directly against @srivarsank/glide v3.2.1 (ADR-003, ADR-005, ADR-008) and the 1,295-test suite (95 suites) on main.',
+    'Every tool name, CLI flag, security boundary, and architecture guarantee below is verified directly against @srivarsank/glide v3.2.1 (ADR-003, ADR-005, ADR-008) and the 1,715-test suite (108 suites) on main.',
   answerFirst:
     'Glide gives Claude Code, Cursor, Codex, and Antigravity live visual context over your Vite or Next.js app via a local zero-SDK 18-tool stdio MCP server. Click a frozen artboard element or pin a request with C, and your agent reads exact file:line:col locations, computed styles, and 1568px screenshots before writing SHA-256 verified AST diffs.',
   glideLabel: 'With Glide + 18-tool MCP',

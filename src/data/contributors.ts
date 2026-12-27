@@ -1,7 +1,7 @@
 // Verified contributor directory for glidesrc.com/contributors.
 // Grounded directly in SrivarsanK/Glide GitHub API profiles, merged PRs/issues,
 // .github/contributors.json, scripts/update-contributors.mjs, and README.md (#contributors).
-// Last verified against GitHub API on 2026-12-18.
+// Last verified against GitHub API on 2026-12-27.
 
 export type ContributionCategoryId = 'core' | 'docs' | 'agents' | 'security';
 
@@ -107,17 +107,17 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 984,
+    commitCount: 1003,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.2.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '984 commits',
+        ref: '1,003 commits',
         date: '2026-12-18',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters, shipping v3.2.1 with cross-file cva() editing, strict PropOrigin Must-Flow analysis, focus-safe live refreshes, Hybrid Studio frozen artboards, Live Preview, WATCH AST diffing, Official MCP Registry & Glama listings, and 95 Vitest suites (1,295 tests).',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters, shipping v3.2.1 with cross-file cva() editing, strict PropOrigin Must-Flow analysis, focus-safe live refreshes, Hybrid Studio frozen artboards, Live Preview, WATCH AST diffing, Official MCP Registry & Glama listings, and 108 Vitest suites (1,715 tests).',
       },
       {
         title: 'Cross-file cva() editing, PropOrigin Must-Flow & compiler hardening',
@@ -624,6 +624,43 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'mikeejazmines',
+    name: 'mikee',
+    role: 'Docs & Skills Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/12680278?v=4&s=160',
+    profileUrl: 'https://github.com/mikeejazmines',
+    websiteUrl: 'http://mikeejazmines.github.io',
+    location: 'Philippines',
+    sameAs: ['https://github.com/mikeejazmines', 'http://mikeejazmines.github.io'],
+    bio: 'Software engineer building useful software. Brought Glide’s docs, test index, and bundled agent skills in line with v3.2.1.',
+    categories: ['docs', 'agents'],
+    featured: false,
+    isFounder: false,
+    commitCount: 2,
+    contributions: [
+      {
+        title: 'Sync the bundled agent skills and architecture reference with the current code',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/224',
+        ref: 'PR #224',
+        date: '2026-12-20',
+        dateLabel: '20 Dec 2026',
+        summary:
+          'Documented every install-skills, verify-setup, and query-components flag in skills/glide-setup and skills/glide, and corrected the architecture reference (closes #202).',
+      },
+      {
+        title: 'Refresh the maintained docs, test index, and doc-update template',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/225',
+        ref: 'PR #225',
+        date: '2026-12-20',
+        dateLabel: '20 Dec 2026',
+        summary:
+          'Added the missing Vitest suites to the test index and refreshed README.md, docs/INSTALL.md, and the doc-update issue template for v3.2.1 (closes #201).',
+      },
+    ],
+  },
+  {
     login: 'HeyImBG',
     name: 'Berat Gül',
     role: 'Core Contributor',
@@ -650,18 +687,152 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'kaaviyavarshini',
+    name: 'Kaaviya Varshini',
+    role: 'Docs Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/224845132?v=4&s=160',
+    profileUrl: 'https://github.com/kaaviyavarshini',
+    location: 'Chennai, India',
+    sameAs: ['https://github.com/kaaviyavarshini'],
+    bio: 'AI undergraduate at SRM IST exploring ML, LLM apps, and backend engineering. Wrote Glide’s illustrated CSS animations and Live Preview guide.',
+    categories: ['docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Write the CSS animations and Live Preview guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/251',
+        ref: 'PR #251',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        summary:
+          'Wrote docs/guides/animations.md with six illustrations: the seven presets, three triggers, a five-step first animation, a fix list for animations that do not move, and the exact Tailwind v4, Tailwind v3, and plain CSS output (closes #203).',
+      },
+    ],
+  },
+  {
+    login: 'ppcvote',
+    name: 'MinYi Xie',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/198151518?v=4&s=160',
+    profileUrl: 'https://github.com/ppcvote',
+    websiteUrl: 'https://ultralab.tw/en/',
+    location: 'Taiwan',
+    sameAs: ['https://github.com/ppcvote', 'https://ultralab.tw/en/'],
+    bio: 'AI-security builder from Taiwan. Made Glide’s MCP command accept --flag=value options.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Accept --project= and --agent= and trim values in the MCP command',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/248',
+        ref: 'PR #248',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        summary:
+          'Fixed glide mcp install --agent=cursor writing the Claude config by accepting both flag forms in parseMcpArgs(), trimming values, and rejecting blank ones (closes #188).',
+      },
+    ],
+  },
+  {
+    login: 'xuerui-cheng',
+    name: 'xuerui-cheng',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/212592023?v=4&s=160',
+    profileUrl: 'https://github.com/xuerui-cheng',
+    sameAs: ['https://github.com/xuerui-cheng'],
+    bio: 'Made dragging on Glide’s canvas faster and equal-gap snapping more accurate.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Reuse drag geometry and snap to visible equal gaps',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/242',
+        ref: 'PR #242',
+        date: '2026-12-25',
+        dateLabel: '25 Dec 2026',
+        summary:
+          'Replaced per-frame sorting with one sorted index per drag and a sweep that finds unobstructed gaps, so items in another row or column no longer hide a valid equal-spacing snap in packages/core/src/bridge-snap.ts.',
+      },
+    ],
+  },
+  {
+    login: 'Divyanshgupta2580',
+    name: 'Divyansh Gupta',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/223312605?v=4&s=160',
+    profileUrl: 'https://github.com/Divyanshgupta2580',
+    websiteUrl: 'https://divyansh-gupta-portfolio-lac.vercel.app/',
+    sameAs: ['https://github.com/Divyanshgupta2580', 'https://divyansh-gupta-portfolio-lac.vercel.app/'],
+    bio: 'Kept the Design panel selectors in view while you scroll.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Keep the Design panel selectors sticky while scrolling',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/223',
+        ref: 'PR #223',
+        date: '2026-12-20',
+        dateLabel: '20 Dec 2026',
+        summary:
+          'Wrapped the Breakpoint, State, Format, and edit-scope controls in a sticky container so they stay visible at the top of the Design panel (closes #222).',
+      },
+    ],
+  },
+  {
     login: 'A3GlS',
     name: 'AEGIS',
     role: 'Docs & Website Contributor',
     avatarUrl: 'https://avatars.githubusercontent.com/u/140848878?v=4&s=160',
     profileUrl: 'https://github.com/A3GlS',
     sameAs: ['https://github.com/A3GlS'],
-    bio: 'Added the keyboard-accessible Windows / Linux and macOS shortcut toggle with zero layout shift on glidesrc.com/docs/workspace.',
+    bio: 'Makes glidesrc.com easier to use: platform shortcut labels, saved install tabs, a troubleshooting filter, and help links across the docs.',
     categories: ['docs'],
     featured: false,
     isFounder: false,
-    commitCount: 1,
+    commitCount: 4,
     contributions: [
+      {
+        title: 'Add help links and close the mobile contents list',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/glide-web/pull/11',
+        ref: 'glide-web PR #11',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        summary:
+          'Added Discord, GitHub Discussions, and docs issue links to every docs page, and made the small-screen contents list close after you pick a section (closes glide-web#2).',
+      },
+      {
+        title: 'Filter troubleshooting errors and copy links',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/glide-web/pull/10',
+        ref: 'glide-web PR #10',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        summary:
+          'Added a filter for error codes, causes, and fixes with a live match count, plus a link you can copy for each row on /docs/troubleshooting (closes glide-web#5).',
+      },
+      {
+        title: 'Save the package manager and link framework tabs',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/glide-web/pull/9',
+        ref: 'glide-web PR #9',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        summary:
+          'Made /install remember your package manager and open the framework named in a shared ?fw= link (closes glide-web#4).',
+      },
       {
         title: 'Add macOS and Windows / Linux keyboard shortcut toggle on /docs/workspace',
         category: 'docs',
@@ -728,16 +899,26 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
   {
     login: 'jay23606',
     name: 'Jay',
-    role: 'Core Contributor',
+    role: 'Core & Docs Contributor',
     avatarUrl: 'https://avatars.githubusercontent.com/u/4602056?v=4&s=160',
     profileUrl: 'https://github.com/jay23606',
     sameAs: ['https://github.com/jay23606'],
     bio: 'Enjoy long walks in circles',
-    categories: ['core'],
+    categories: ['core', 'docs'],
     featured: false,
     isFounder: false,
-    commitCount: 1,
+    commitCount: 2,
     contributions: [
+      {
+        title: 'Write the remote access, Docker, WSL2, and LAN guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/227',
+        ref: 'PR #227',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        summary:
+          'Wrote docs/guides/remote-access.md covering the host and origin checks, Docker and devcontainers, WSL2, LAN devices, local HTTPS, and troubleshooting (closes #204).',
+      },
       {
         title: 'Preserve line-height units when populating #prop-line-height from computed styles',
         category: 'core',
@@ -861,46 +1042,6 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
-    number: 204,
-    ref: 'Issue #204',
-    title: 'docs: add remote access, Docker, WSL2, and LAN setup guide',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/204',
-    summary:
-      'Write a focused guide for remoteAccess host/origin allowlists, Docker containers, WSL2 port forwarding, and LAN dev setups.',
-  },
-  {
-    number: 203,
-    ref: 'Issue #203',
-    title: 'docs: add CSS animations and Live Preview authoring guide',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/203',
-    summary:
-      'Document authoring enter, in-view, and loop CSS keyframe presets, prefers-reduced-motion guards, and Live Preview replay.',
-  },
-  {
-    number: 202,
-    ref: 'Issue #202',
-    title: 'docs(skills): sync bundled AI skills and architecture reference with Glide 3.1.2',
-    category: 'agents',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/202',
-    summary:
-      'Refresh bundled skills and reference docs in skills/ so CLI flags, MCP diagnostics, and Tailwind rules match Glide v3.1.2.',
-  },
-  {
-    number: 201,
-    ref: 'Issue #201',
-    title: 'docs: audit and refresh v3.1.2 docs (README, CONTRIBUTING, INSTALL, test index, and doc template)',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/201',
-    summary:
-      'Audit and bump v3.1.2 references across README.md, CONTRIBUTING.md, docs/INSTALL.md, src/__tests__/README.md, and doc templates.',
-  },
-  {
     number: 198,
     ref: 'Issue #198',
     title: 'feat(mcp): add computed-DOM verification oracle (WCAG/APCA contrast, overflow, and overlap guard) for AI agents',
@@ -909,16 +1050,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/198',
     summary:
       'Deep-tech (design note required): add a computed-DOM verification oracle checking WCAG/APCA contrast, overflow, and element overlap for MCP agents.',
-  },
-  {
-    number: 197,
-    ref: 'Issue #197',
-    title: 'perf(core): replace O(N^2) snapping in bridge-snap.ts with a zero-alloc 2D spatial index and sweep-line gap solver',
-    category: 'core',
-    labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'geometry'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/197',
-    summary:
-      'Deep-tech (design note required): replace O(N^2) snapping in packages/core/src/bridge-snap.ts with a zero-alloc 2D spatial index and sweep-line solver.',
   },
   {
     number: 196,
@@ -949,16 +1080,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/194',
     summary:
       'Deep-tech (design note required): replace recast with a pure Babel CST splice engine in packages/ast-writer to unblock Babel 8.',
-  },
-  {
-    number: 188,
-    ref: 'Issue #188',
-    title: 'fix(cli): support --agent=<name>, --project=<dir>, and whitespace trimming in parseMcpArgs()',
-    category: 'core',
-    labels: ['bug', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/188',
-    summary:
-      'Support --agent=<name> and --project=<dir> inline forms, reject missing or flag-like values, and trim whitespace in parseMcpArgs() in packages/cli/src/mcp.ts.',
   },
 ];
 
@@ -1073,5 +1194,5 @@ export const CONTRIBUTION_STATS: ContributionStats = {
   ),
   totalCommits: CONTRIBUTORS.reduce((sum, c) => sum + c.commitCount, 0),
   openGoodFirstIssues: OPEN_STARTER_ISSUES.length,
-  verifiedAt: '2026-12-18',
+  verifiedAt: '2026-12-27',
 };

@@ -340,7 +340,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'maintained',
         q: 'Is Glide actively maintained?',
-        a: 'Yes. v3.2.1 shipped on 18 December 2026; main passes 95 Vitest suites (1,295 tests) plus Chromium acceptance checks across 18 contributors, and every release publishes to npm with Sigstore provenance and the Official MCP Registry.',
+        a: 'Yes. v3.2.1 shipped on 18 December 2026; main passes 108 Vitest suites (1,715 tests) plus Chromium acceptance checks across 23 contributors, and every release publishes to npm with Sigstore provenance and the Official MCP Registry.',
       },
       {
         id: 'commercial-use',
