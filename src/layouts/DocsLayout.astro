@@ -183,6 +183,12 @@ const graph: JsonLdNode[] = [
 
       <slot />
 
+      <nav class="docs-community" aria-label="Help and feedback">
+        <a href="https://discord.gg/P46f5ugPxv" target="_blank" rel="noopener noreferrer">Ask on Discord</a>
+        <a href="https://github.com/SrivarsanK/Glide/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+        <a href="https://github.com/SrivarsanK/Glide/issues/new/choose" target="_blank" rel="noopener noreferrer">Report a docs issue</a>
+      </nav>
+
       {(prev || next) && (
         <nav class="docs-pager" aria-label="Previous and next topics">
           {prev ? (
@@ -206,3 +212,13 @@ const graph: JsonLdNode[] = [
 
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </Layout>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.docs-mobile-toc').forEach((toc) => {
+    toc.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+        toc.open = false;
+      }
+    });
+  });
+</script>
